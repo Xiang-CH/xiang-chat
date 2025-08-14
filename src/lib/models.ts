@@ -9,7 +9,7 @@ import { config } from "dotenv";
 
 config({ path: ".env" });
 
-export const MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "openrouter/deepseek-v3", "groq/qwen-qwq-32b", "openrouter/deepseek-r1-llama-70b",  "qwen2.5-vl-72b", "glm-4-plus", "gemini-2.5-pro", "glm-4-flash", "groq/llama-3.1-8b"] as const;
+export const MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "openrouter/deepseek-v3", "groq/qwen-qwq-32b", "openrouter/deepseek-r1-llama-70b",  "qwen2.5-vl-72b", "glm-4-plus", "gemini-2.5-pro", "glm-4-flash", "groq/llama-3.1-8b"] as const;
 export type Model = typeof MODELS[number];
 export const DEFAULT_MODEL = MODELS[0];
 
@@ -87,33 +87,33 @@ export const MODEL_DATA = {
         provider: "groq",
         modelIdByProvider: "llama-3.1-8b-instant",
     },
-    "gemini-2.0-flash": {
-        id: "gemini-2.0-flash",
-        name: "Gemini 2.0 Flash",
+    "gemini-2.5-flash-lite": {
+        id: "gemini-2.5-flash-lite",
+        name: "Gemini 2.5 Flash Lite",
         icon: "gemini",
-        model: MODEL_PROVIDERS.google("gemini-2.0-flash"),
+        model: MODEL_PROVIDERS.google("gemini-2.5-flash-lite"),
         provider: "google",
         isSearch: true,
-        modelIdByProvider: "gemini-2.0-flash",
+        modelIdByProvider: "gemini-2.5-flash-lite",
     },
     "gemini-2.5-flash": {
         id: "gemini-2.5-flash",
         name: "Gemini 2.5 Flash",
         icon: "gemini",
-        model: MODEL_PROVIDERS.google("gemini-2.5-flash-preview-04-17"),
+        model: MODEL_PROVIDERS.google("gemini-2.5-flash"),
         provider: "google",
         isSearch: true,
-        modelIdByProvider: "gemini-2.5-flash-preview-04-17",
+        modelIdByProvider: "gemini-2.5-flash",
     },
     "gemini-2.5-pro": {
         id: "gemini-2.5-pro",
         name: "Gemini 2.5 Pro",
         icon: "gemini",
-        model: MODEL_PROVIDERS.google("gemini-2.5-pro-exp-03-25"),
+        model: MODEL_PROVIDERS.google("gemini-2.5-pro"),
         provider: "google",
         isReasoning: true,
         isSearch: true,
-        modelIdByProvider: "gemini-2.5-pro-exp-03-25",
+        modelIdByProvider: "gemini-2.5-pro",
     },
     "openrouter/deepseek-r1-llama-70b": {
         id: "openrouter/deepseek-r1-llama-70b",
